@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Rust Chat - Live Demo Layout</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0f0f0f;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            font-size: 36px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 30px;
+            font-size: 14px;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* LAYOUT PRINCIPAL */
+        .main-container {
+            display: flex;
+            height: calc(100vh - 70px);
+        }
+
+        /* ZONE STREAMING (Gauche) */
+        .streaming-zone {
+            flex: 1;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            position: relative;
+            overflow: hidden;
+            border-right: 3px solid #667eea;
+        }
+
+        /* Background animé */
+        .animated-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
+            animation: bgMove 20s ease infinite;
+        }
+
+        @keyframes bgMove {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(20px, 20px);
+            }
+        }
+
+        /* Particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: particle-float linear infinite;
+        }
+
+        @keyframes particle-float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        /* Zone centrale avec mascotte */
+        .mascot-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .mascot {
+            font-size: 200px;
+            animation: mascot-pulse 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 40px rgba(102, 126, 234, 0.8));
+        }
+
+        @keyframes mascot-pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .mascot-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .mascot-subtitle {
+            font-size: 20px;
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        /* Dashboard Stats Overlay */
+        .stats-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            gap: 20px;
+            z-index: 20;
+        }
+
+        .stat-card {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            flex: 1;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-card-label {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+
+        .stat-card-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        /* Graph visualisation */
+        .graph-container {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            height: 150px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            padding: 15px;
+            z-index: 20;
+        }
+
+        .graph-title {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 10px;
+        }
+
+        .graph-bars {
+            display: flex;
+            align-items: flex-end;
+            height: 90px;
+            gap: 5px;
+        }
+
+        .bar {
+            flex: 1;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+            border-radius: 4px 4px 0 0;
+            animation: bar-grow 0.5s ease-out;
+        }
+
+        @keyframes bar-grow {
+            from {
+                height: 0;
+            }
+        }
+
+        /* ZONE CHAT (Droite) */
+        .chat-zone {
+            width: 400px;
+            background: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .chat-header {
+            background: #2a2a2a;
+            padding: 15px 20px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .chat-header h3 {
+            font-size: 18px;
+            color: #667eea;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 4px;
+        }
+
+        .message {
+            animation: message-slide 0.3s ease-out;
+        }
+
+        @keyframes message-slide {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .message-author {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .message-content {
+            background: #2a2a2a;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border-left: 3px solid #667eea;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .system-message .message-content {
+            background: rgba(102, 126, 234, 0.1);
+            border-left-color: #764ba2;
+            font-style: italic;
+        }
+
+        .chat-input {
+            padding: 20px;
+            background: #2a2a2a;
+            border-top: 1px solid #3a3a3a;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-container input {
+            flex: 1;
+            background: #1a1a1a;
+            border: 2px solid #3a3a3a;
+            color: #fff;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-container input:focus {
+            border-color: #667eea;
+        }
+
+        .input-container button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .input-container button:hover {
+            transform: scale(1.05);
+        }
+
+        .input-container button:active {
+            transform: scale(0.95);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .chat-zone {
+                width: 350px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .chat-zone {
+                width: 100%;
+                height: 50%;
+            }
+
+            .streaming-zone {
+                height: 50%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">🚀</div>
+            <div>
+                <div>Rust Chat Live</div>
+                <div style="font-size: 12px; opacity: 0.8;">Real-time WebSocket Demo</div>
+            </div>
+        </div>
+        <div class="header-stats">
+            <div class="stat">
+                <span>👥</span>
+                <div>
+                    <div style="font-size: 10px; opacity: 0.8;">Online</div>
+                    <div class="stat-value" id="onlineCount">8</div>
+                </div>
+            </div>
+            <div class="stat">
+                <span>💬</span>
+                <div>
+                    <div style="font-size: 10px; opacity: 0.8;">Messages</div>
+                    <div class="stat-value" id="msgCount">127</div>
+                </div>
+            </div>
+            <div class="stat">
+                <span>⚡</span>
+                <div>
+                    <div style="font-size: 10px; opacity: 0.8;">msg/s</div>
+                    <div class="stat-value" id="msgPerSec">3.2</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="main-container">
+        <!-- ZONE STREAMING -->
+        <div class="streaming-zone">
+            <div class="animated-bg"></div>
+
+            <!-- Particles -->
+            <div id="particles"></div>
+
+            <!-- Stats Overlay -->
+            <div class="stats-overlay">
+                <div class="stat-card">
+                    <div class="stat-card-label">👥 Utilisateurs connectés</div>
+                    <div class="stat-card-value">8</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-label">💬 Messages envoyés</div>
+                    <div class="stat-card-value">127</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-label">⚡ Messages/sec</div>
+                    <div class="stat-card-value">3.2</div>
+                </div>
+            </div>
+
+            <!-- Mascotte Centrale -->
+            <div class="mascot-container">
+                <div class="mascot">🤖</div>
+                <div class="mascot-title">RUST CHAT</div>
+                <div class="mascot-subtitle">Powered by Rocket WebSocket</div>
+            </div>
+
+            <!-- Graph d'activité -->
+            <div class="graph-container">
+                <div class="graph-title">📊 Activité en temps réel</div>
+                <div class="graph-bars" id="graphBars"></div>
+            </div>
+        </div>
+
+        <!-- ZONE CHAT -->
+        <div class="chat-zone">
+            <div class="chat-header">
+                <h3>💬 Chat en direct</h3>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message system-message">
+                    <div class="message-author">🤖 Système</div>
+                    <div class="message-content">Bienvenue dans le chat ! Les bots arrivent...</div>
+                </div>
+
+                <div class="message">
+                    <div class="message-author">👽 Ripley</div>
+                    <div class="message-content">Éloignez-vous de cette codebase, SALOPE ! 🔥</div>
+                </div>
+
+                <div class="message">
+                    <div class="message-author">🕶️ Neo</div>
+                    <div class="message-content">Je connais le Kung Fu... et Rust ! 🥋</div>
+                </div>
+
+                <div class="message">
+                    <div class="message-author">🤖 Terminator</div>
+                    <div class="message-content">I'll be back... après cargo build. ⚙️</div>
+                </div>
+
+                <div class="message">
+                    <div class="message-author">⚔️ Darth Vader</div>
+                    <div class="message-content">Je trouve ton manque de tests... perturbant. 😤</div>
+                </div>
+
+                <div class="message">
+                    <div class="message-author">🪓 Jack Torrance</div>
+                    <div class="message-content">All work and no play makes Jack debug til 4AM. 📝</div>
+                </div>
+            </div>
+
+            <div class="chat-input">
+                <div class="input-container">
+                    <input type="text" placeholder="Tapez votre message..." id="messageInput">
+                    <button id="sendBtn">Envoyer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Créer les particules
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 10 + 5) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Créer les barres du graph
+        function createGraphBars() {
+            const container = document.getElementById('graphBars');
+            for (let i = 0; i < 20; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'bar';
+                bar.style.height = Math.random() * 70 + 20 + '%';
+                container.appendChild(bar);
+            }
+        }
+
+        // Animer les stats
+        function animateStats() {
+            setInterval(() => {
+                const online = document.getElementById('onlineCount');
+                const msgCount = document.getElementById('msgCount');
+                const msgPerSec = document.getElementById('msgPerSec');
+
+                online.textContent = Math.floor(Math.random() * 3) + 7;
+                msgCount.textContent = parseInt(msgCount.textContent) + Math.floor(Math.random() * 5);
+                msgPerSec.textContent = (Math.random() * 4 + 1).toFixed(1);
+            }, 2000);
+        }
+
+        // Ajouter des messages de test
+        function simulateMessages() {
+            const messages = [
+                { author: '🎃 Freddy Krueger', text: 'Un, deux, Freddy debug pour vous... 🔪💤' },
+                { author: '🛸 Marty McFly', text: 'Attendez une minute, Doc... ce code vient du futur ? 🕰️⚡' },
+                { author: '🤖 HAL 9000', text: "I'm sorry Dave, I can't let you deploy that. 🔴" },
+                { author: '🕶️ Neo', text: 'Il n\'y a pas de null pointer. *dodge la NullPointerException*' },
+            ];
+
+            let index = 0;
+            setInterval(() => {
+                const chatMessages = document.getElementById('chatMessages');
+                const msg = messages[index % messages.length];
+
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message';
+                messageDiv.innerHTML = `
+                    <div class="message-author">${msg.author}</div>
+                    <div class="message-content">${msg.text}</div>
+                `;
+
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                index++;
+            }, 4000);
+        }
+
+        // Initialisation
+        createParticles();
+        createGraphBars();
+        animateStats();
+        simulateMessages();
+
+        // Input handling
+        document.getElementById('sendBtn').addEventListener('click', () => {
+            const input = document.getElementById('messageInput');
+            if (input.value.trim()) {
+                const chatMessages = document.getElementById('chatMessages');
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message';
+                messageDiv.innerHTML = `
+                    <div class="message-author">👤 Vous</div>
+                    <div class="message-content">${input.value}</div>
+                `;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                input.value = '';
+            }
+        });
+
+        document.getElementById('messageInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                document.getElementById('sendBtn').click();
+            }
+        });
+    </script>
+</body>
+
+</html>
